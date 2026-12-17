@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拾光</string>
+    <!-- 当前资源的语言，供代码判断（values-en 里是 en） -->
+    <string name="lang_code">zh</string>
+    <string name="list_separator">，</string>
+    <string name="motto">收藏此刻，也遇见新的自己。</string>
+    <string name="home_clock_description">时钟，现在 %1$s</string>
+
+    <!-- 底部导航 -->
+    <string name="tab_home">首页</string>
+    <string name="tab_records">记录</string>
+    <string name="tab_review">回顾</string>
+    <string name="tab_explore">探索</string>
+
+    <!-- 首页 -->
+    <string name="home_quick_record">快速记录</string>
+    <string name="home_count_state">今天 %1$d 条</string>
+
+    <!-- 页面 -->
+    <string name="dest_today">今日总览</string>
+    <string name="dest_today_desc">今天的计划与记录，都在这里。</string>
+    <string name="dest_plan">我的计划</string>
+    <string name="dest_plan_desc">安排生活，也记录每一步的变化。</string>
+    <string name="dest_spark">灵光一现</string>
+    <string name="dest_spark_desc">留住一闪而过的念头。</string>
+    <string name="dest_quote">金句收录</string>
+    <string name="dest_quote_desc">收下打动你的句子，和你的感悟。</string>
+    <string name="dest_mood">情绪手记</string>
+    <string name="dest_mood_desc">写下此刻的心情。</string>
+    <string name="dest_essay">思想随笔</string>
+    <string name="dest_essay_desc">把想法慢慢写完整。</string>
+    <string name="dest_review">时光回顾</string>
+    <string name="dest_review_desc">沿着时间，回看走过的日子。</string>
+    <string name="dest_settings">设置</string>
+    <string name="dest_settings_desc">数据与备份，以及关于拾光。</string>
+    <string name="dest_search">搜索</string>
+    <string name="dest_search_desc">在全部记录里查找。</string>
+    <string name="dest_records">记录</string>
+    <string name="dest_records_desc">把写下的生活，重新找回来。</string>
+    <string name="dest_explore">探索</string>
+    <string name="dest_trash">最近删除</string>
+    <string name="dest_trash_desc">删掉的记录先放在这里。</string>
+    <string name="trash_header_desc">删掉的记录在这里保留 %1$d 天，\n之后自动清除。</string>
+    <string name="trash_nothing">这里是空的。</string>
+    <string name="trash_empty_all">清空</string>
+    <string name="trash_restore">恢复</string>
+    <string name="trash_delete_forever">彻底删除</string>
+    <string name="trash_deleted_on">%1$s删除 · 还剩 %2$d 天</string>
+    <string name="trash_forever_title">彻底删除这一条？</string>
+    <string name="trash_empty_title">清空最近删除？</string>
+    <string name="trash_forever_body">彻底删除后就找不回来了。</string>
+    <string name="trash_entry_count">%1$d 条 · 保留 30 天</string>
+    <string name="trash_entry_none">保留 30 天</string>
+    <string name="dest_explore_desc">探索更多生活的可能，发现新的灵感与视角。</string>
+
+    <string name="action_back">返回</string>
+
+    <!-- 灵光一现 -->
+    <string name="spark_placeholder">此刻想到什么</string>
+    <string name="spark_save">留下</string>
+    <string name="spark_saved">已留下。</string>
+    <string name="save_failed">没能保存，内容还在，请再试一次。</string>
+    <string name="spark_empty">还没有留下什么。</string>
+    <string name="spark_tab_all">全部</string>
+    <string name="spark_category_empty">这个分类里还没有灵光。</string>
+    <string name="spark_new">写一条灵光</string>
+    <string name="spark_meta">%1$s · %2$s</string>
+    <string name="spark_header_desc">那些一闪而过的想法，\n也许会在未来的某一天发光。</string>
+    <string name="spark_list">留下的灵光</string>
+    <string name="action_delete">删除</string>
+    <string name="action_undo">撤销</string>
+    <string name="deleted">已删除。</string>
+    <string name="delete_failed">没能删除，请再试一次。</string>
+    <string name="show_actions">显示操作</string>
+    <string name="fold_expand">展开</string>
+    <string name="fold_collapse">收起</string>
+
+    <!-- 今日计划 -->
+    <string name="plan_placeholder">今天想完成……</string>
+    <string name="plan_add">添加</string>
+    <string name="plan_added">已添加。</string>
+    <string name="plan_empty">今天还没有计划。</string>
+    <string name="plan_motto">“生活的秩序，让日子更温柔。”</string>
+    <string name="plan_progress">已完成 %1$d / %2$d</string>
+    <string name="plan_carry_over">之前还有 %1$d 件没完成</string>
+    <string name="plan_move_today">挪到今天</string>
+    <string name="plan_moved">已挪到今天。</string>
+    <string name="plan_add_more">再添一件</string>
+    <string name="plan_more">更多</string>
+    <string name="plan_hide_done">隐藏已完成</string>
+    <string name="plan_show_done">显示已完成</string>
+    <string name="plan_done_last">已完成的排到后面</string>
+    <string name="plan_order_added">按添加顺序排列</string>
+    <string name="plan_all_done_hidden">已完成的计划已隐藏。</string>
+    <string name="records_plan_today">今日计划</string>
+    <string name="plan_tab_today">今日</string>
+    <string name="plan_tab_week">周计划</string>
+    <string name="plan_tab_month">月计划</string>
+    <string name="plan_tab_new">新建</string>
+    <string name="plan_today_list">今日安排</string>
+    <string name="plan_day_list">当天安排</string>
+    <string name="plan_back_today">回到今天</string>
+    <string name="plan_week_goal">本周目标</string>
+    <string name="plan_week_goal_empty">这一周还没有目标。</string>
+    <string name="plan_month_goal">本月目标</string>
+    <string name="plan_month_goal_empty">这个月还没有目标。</string>
+    <string name="plan_new_title">新建计划</string>
+    <string name="plan_new_desc">选一种计划，开始安排。</string>
+    <string name="plan_type_daily">今日计划</string>
+    <string name="plan_type_daily_desc">安排今天的事项</string>
+    <string name="plan_type_weekly">周计划</string>
+    <string name="plan_type_weekly_desc">规划一周的目标</string>
+    <string name="plan_type_monthly">月计划</string>
+    <string name="plan_type_monthly_desc">设定一段时间的重点</string>
+    <string name="plan_type_custom">长期计划</string>
+    <string name="plan_type_custom_desc">慢慢实现心中的期待</string>
+    <string name="plan_quick_create">快速创建</string>
+    <string name="plan_title_placeholder">给计划起个名字</string>
+    <string name="plan_date_range">时间范围：%1$s – %2$s</string>
+    <string name="plan_more_setup">完整设置</string>
+    <string name="plan_less_setup">收起完整设置</string>
+    <string name="plan_description_placeholder">计划描述（可选）</string>
+    <string name="plan_create">创建计划</string>
+    <string name="plan_created">计划已创建。</string>
+    <string name="plan_details">计划详情</string>
+    <string name="plan_status">状态：%1$s</string>
+    <string name="plan_status_in_progress">进行中</string>
+    <string name="plan_status_completed">已完成</string>
+    <string name="plan_status_postponed">已延期</string>
+    <string name="plan_status_abandoned">已结束</string>
+    <string name="plan_mark_complete">标记完成</string>
+    <string name="plan_resume">恢复进行</string>
+    <string name="plan_postpone">延期一天</string>
+    <string name="plan_abandon">结束计划</string>
+    <string name="plan_original_range">原定：%1$s – %2$s</string>
+    <string name="plan_reflection_placeholder">这段计划带给我的收获（可选）</string>
+    <string name="plan_save_reflection">保存感想</string>
+    <string name="plan_saved">已保存。</string>
+    <string name="plan_review">计划回顾</string>
+    <string name="plan_review_summary">完成 %1$d / %2$d 项</string>
+    <string name="plan_review_empty">完成计划后，可以在详情里留下这一段的感想。</string>
+    <string name="plan_parent_placeholder">关联上级计划（可选）</string>
+    <string name="plan_custom_start">开始日期（YYYY-MM-DD）</string>
+    <string name="plan_custom_end">结束日期（YYYY-MM-DD）</string>
+    <string name="plan_no_parent">不关联上级计划</string>
+
+    <!-- 记录通用 -->
+    <string name="action_edit">编辑</string>
+    <string name="action_cancel">取消</string>
+    <string name="save_changes">保存修改</string>
+    <string name="changes_saved">已保存修改。</string>
+
+    <!-- 金句收录 -->
+    <string name="quote_text_placeholder">那句打动你的话</string>
+    <string name="quote_source_placeholder">出处（可不填）</string>
+    <string name="quote_reflection_placeholder">你的感悟（可不填）</string>
+    <string name="quote_save">收下</string>
+    <string name="quote_saved">已收下。</string>
+    <string name="quote_empty">还没有收下任何句子。</string>
+    <string name="quote_list">收下的句子</string>
+    <string name="quote_header_desc">收藏那些触动心灵的句子，\n在合适的时候，重新读一遍。</string>
+    <string name="quote_tab_mine">我的</string>
+    <string name="quote_category_add">添加分类</string>
+    <string name="quote_category_placeholder">分类名，如：读书</string>
+    <string name="quote_category_confirm">添加</string>
+    <string name="quote_category_empty">这个分类还没有句子。在上面写下一句，或在「我的」里编辑句子、选上这个分类。</string>
+    <string name="quote_daily">今日一句</string>
+    <string name="quote_collect">收下这句</string>
+    <string name="quote_collected">已收下</string>
+    <!-- 今日一句的内置句子：拾光自己写的，不引用他人作品；按日期循环，也会混入用户收下的句子 -->
+    <string-array name="quote_daily_presets">
+        <item>日子平凡，但每天都可以有新的喜欢。</item>
+        <item>慢一点也没关系，生活本来就不是一条直线。</item>
+        <item>把自己照顾好，就是在为更好的生活做准备。</item>
+        <item>风会带来新的故事，你也会遇见新的自己。</item>
+        <item>把房间收拾干净，心也会跟着亮一点。</item>
+        <item>每天进步一点点，回头看时已经走了很远。</item>
+        <item>难过的时候，就先抱抱自己。</item>
+        <item>一杯热水、一扇有光的窗，就足够开始今天。</item>
+        <item>允许自己慢慢来，种子发芽也需要时间。</item>
+        <item>不是每一天都要很好，能好好休息也很重要。</item>
+        <item>好好吃饭，是照顾自己最朴素的方式。</item>
+        <item>做不完的事，先做好眼前的这一件。</item>
+        <item>天总会亮的，在那之前先睡个好觉。</item>
+        <item>傍晚出门走一走，风会替你整理思绪。</item>
+        <item>犯错不可怕，可怕的是不再好奇。</item>
+        <item>你已经做得很好了，剩下的交给时间。</item>
+        <item>普通的一天，也值得被认真记住。</item>
+        <item>今天的不熟练，是明天的底气。</item>
+        <item>情绪来了就让它来，它也会走的。</item>
+        <item>把手机放下一会儿，听听房间里的声音。</item>
+        <item>写下来的想法，才真正属于你。</item>
+        <item>世界很吵的时候，给自己留一个安静的角落。</item>
+        <item>比昨天的自己多懂一点，就很好。</item>
+        <item>被温柔对待过的地方，会慢慢长出力量。</item>
+        <item>今天也辛苦了，晚上早点睡。</item>
+        <item>窗外有光的时候，记得抬头看一看。</item>
+        <item>有些答案，要走一段路才看得见。</item>
+        <item>把喜欢的事做久一点，它就会变成你的一部分。</item>
+        <item>别急着长大，先好好过完今天。</item>
+        <item>一个人的时候，也可以过得很好。</item>
+        <item>记下一件小事，日子就多了一点重量。</item>
+        <item>每一次重新开始，都不算晚。</item>
+        <item>心里乱的时候，先把桌子收拾干净。</item>
+        <item>走得慢的人，看得见更多风景。</item>
+        <item>不必讨好所有人，先让自己舒服。</item>
+        <item>雨天也好，适合读书和发呆。</item>
+        <item>想念一个人的时候，就写几句话给他。</item>
+        <item>能做的就去做，做不到的就先放一放。</item>
+        <item>今天没做成的事，明天还可以再试。</item>
+        <item>生活的答案，常常藏在平常的日子里。</item>
+        <item>好的东西都需要时间，包括你自己。</item>
+        <item>晒晒太阳，很多烦恼会变轻。</item>
+        <item>留一点时间给自己，什么也不做也可以。</item>
+        <item>你走过的每一步，都在悄悄算数。</item>
+        <item>偶尔停下来，是为了走得更远。</item>
+        <item>收藏此刻，也遇见新的自己。</item>
+        <item>认真对待每一顿饭、每一次睡眠。</item>
+        <item>愿意开始，事情就已经在变好了。</item>
+        <item>今天的你，比想象中更勇敢。</item>
+        <item>把今天过好，就是给明天最好的礼物。</item>
+    </string-array>
+
+    <!-- 情绪手记 -->
+    <string name="mood_header_desc">今天的心情是什么？\n选一个最接近的吧。</string>
+    <string name="mood_custom">＋ 自定义</string>
+    <string name="mood_custom_placeholder">一个词</string>
+    <string name="mood_custom_confirm">用这个</string>
+    <string name="mood_note_placeholder">想多写几句也可以</string>
+    <string name="mood_save">记下</string>
+    <string name="mood_saved">已记下。</string>
+    <string name="mood_empty">还没有记下心情。</string>
+    <string name="mood_history">最近的心情</string>
+
+    <!-- 思想随笔 -->
+    <string name="essay_new">写一篇</string>
+    <string name="essay_header_desc">记录更深的思考，\n与真实的自己对话。</string>
+    <string name="essay_prompt">今天想写点什么？</string>
+    <string name="essay_list">写过的随笔</string>
+    <string name="essay_done">写完了</string>
+    <string name="essay_title_placeholder">标题（可不填）</string>
+    <string name="essay_body_placeholder">慢慢写</string>
+    <string name="essay_untitled">无题</string>
+    <string name="essay_empty">还没有写过随笔。</string>
+    <string name="essay_saving">保存中…</string>
+    <string name="essay_saved_at">已保存 %1$s</string>
+    <string name="essay_save_failed">没能保存，内容还在。</string>
+    <string name="essay_close">写完了，返回</string>
+    <string name="essay_more">更多</string>
+    <string name="essay_info">字数与时间</string>
+    <string name="essay_info_chars">正文 %1$d 字</string>
+    <string name="essay_info_files">照片 %1$d 张 · 录音 %2$d 段</string>
+    <string name="essay_info_day">算在 %1$s</string>
+    <string name="essay_info_created">创建于 %1$s</string>
+    <string name="essay_info_updated">最后修改 %1$s</string>
+    <string name="essay_change_date">改日期</string>
+    <string name="essay_share">分享这篇</string>
+    <string name="essay_delete">删除这篇</string>
+    <string name="essay_delete_title">删除这篇随笔？</string>
+    <string name="essay_delete_body">删除后回到列表，几秒内可以撤销。</string>
+
+    <!-- 时光回顾 -->
+    <string name="review_header_desc">沿着时间，\n回看走过的日子。</string>
+    <string name="review_scale_week">周</string>
+    <string name="review_scale_month">月</string>
+    <string name="review_scale_year">年</string>
+    <string name="review_week_range">%1$s – %2$s</string>
+    <string name="review_prev_week">上一周</string>
+    <string name="review_next_week">下一周</string>
+    <string name="review_prev_year">上一年</string>
+    <string name="review_next_year">下一年</string>
+    <string name="review_year">%1$d年</string>
+    <string name="review_week_quote">“这一周，你也认真地生活着。”</string>
+    <string name="review_week_moods">本周情绪</string>
+    <string name="review_week_moods_empty">这一周还没有记下心情。</string>
+    <string name="review_keywords">本周关键词</string>
+    <string name="review_keywords_empty">记下心情、给金句选个分类，这里就会出现这一周的关键词。</string>
+    <string name="review_stats">记录统计</string>
+    <string name="review_year_stats">这一年 · 共 %1$d 条</string>
+    <string name="review_prev_month">上个月</string>
+    <string name="review_next_month">下个月</string>
+    <string name="review_prev_day">前一天</string>
+    <string name="review_next_day">后一天</string>
+    <string name="review_all">全部</string>
+    <string name="review_month_empty">这个月很安静。</string>
+    <string name="review_day_empty">这一天没有记录。</string>
+    <string name="review_open_day">查看这一天</string>
+    <string name="review_day_summary_count">共 %1$d 条</string>
+    <string name="review_count">%1$d 条</string>
+    <string name="review_day_cell">%1$d月%2$d日</string>
+    <string name="review_day_cell_with_records">%1$d月%2$d日，有 %3$d 条记录</string>
+    <string name="review_weekdays">一,二,三,四,五,六,日</string>
+    <string name="review_weekday">周%1$s</string>
+
+    <!-- 今日总览 -->
+    <string name="today_plans">今日计划</string>
+    <string name="today_plans_none">还没有计划</string>
+    <string name="today_records">今天的记录</string>
+    <string name="today_records_none">今天还很安静。</string>
+    <string name="kind_plan">计划</string>
+    <string name="kind_spark">灵光</string>
+    <string name="kind_quote">金句</string>
+    <string name="kind_mood">情绪</string>
+    <string name="kind_essay">随笔</string>
+
+    <!-- 设置 · 数据与备份 -->
+    <string name="settings_header_desc">没登录云同步时，记录只保存在这台手机上，\n备份由你自己决定放在哪里。</string>
+    <string name="essay_photo_take">拍照</string>
+    <string name="essay_photo_pick">相册</string>
+    <string name="essay_photo">照片</string>
+    <string name="essay_photo_n">第 %1$d 张照片</string>
+    <string name="essay_photo_open">查看大图</string>
+    <string name="essay_photo_missing">找不到这张照片</string>
+    <string name="essay_photo_more">+%1$d</string>
+    <string name="essay_photo_remove">从随笔中移除</string>
+    <string name="essay_photo_close">关闭</string>
+    <string name="essay_photo_add_failed">有照片没能加进来，请再试一次。</string>
+    <string name="essay_camera_unavailable">没有找到可用的相机。</string>
+    <string name="essay_voice_record">录音</string>
+    <string name="essay_voice_recording">正在录音 %1$s</string>
+    <string name="essay_voice_stop">停止</string>
+    <string name="essay_voice_n">第 %1$d 段录音</string>
+    <string name="essay_voice_play">播放</string>
+    <string name="essay_voice_pause">停下</string>
+    <string name="essay_voice_remove">移除</string>
+    <string name="essay_voice_missing">找不到这段录音</string>
+    <string name="essay_voice_failed">没能开始录音，请再试一次。</string>
+    <string name="essay_voice_no_permission">没有麦克风权限，录不了音。可以在系统设置里给拾光打开。</string>
+    <string name="appearance_title">外观与体验</string>
+    <string name="theme_title">深浅色</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="text_size_title">文字大小</string>
+    <string name="text_size_standard">标准</string>
+    <string name="text_size_large">大</string>
+    <string name="text_size_larger">更大</string>
+    <string name="text_size_sample">在系统字号之上再放大，所有页面都会跟着变。</string>
+    <string name="privacy_title">隐私与安全</string>
+    <string name="privacy_hide_in_recents">在最近任务里隐藏内容</string>
+    <string name="privacy_hide_hint">同时禁用截屏和录屏</string>
+    <string name="reminder_section">提醒与通知</string>
+    <string name="reminder_daily">每日提醒</string>
+    <string name="reminder_time">提醒时间 %1$s</string>
+    <string name="reminder_change_time">改时间</string>
+    <string name="reminder_hint">每天这个时间提醒你记一笔。通知只在手机上，不含记录内容。</string>
+    <string name="reminder_no_permission">请在系统设置中开启通知权限。</string>
+    <string name="reminder_channel">每日提醒</string>
+    <string name="reminder_title">今天过得怎么样？</string>
+    <string name="reminder_text">来拾光记一笔吧。</string>
+    <string name="backup_title">数据与备份</string>
+    <string name="backup_intro">导出会把全部记录和随笔里的照片写进一个 ZIP 文件，由你选择保存位置；导入只会新增手机上没有的记录，不会删除或改动已有的。</string>
+    <string name="backup_privacy">备份未加密，请妥善保管。</string>
+    <string name="backup_export">导出备份</string>
+    <string name="backup_last">上次导出：%1$s</string>
+    <string name="backup_last_unknown">尚未导出</string>
+    <string name="backup_overdue">上次导出：%1$s（已超 30 天）</string>
+    <string name="backup_import">从备份导入</string>
+    <string name="backup_working">正在处理…</string>
+    <string name="backup_file_name">拾光备份-%1$s.zip</string>
+    <string name="backup_exported">已导出并校验 %1$d 条记录。</string>
+    <string name="backup_exported_with_files">已导出并校验 %1$d 条记录和 %2$d 个附件。</string>
+    <string name="backup_export_failed">导出没有完成，手机上的记录没有变化。若已生成文件，请删掉它再试一次。</string>
+    <string name="backup_preview_title">导入前请确认</string>
+    <string name="backup_preview_source">%1$s 导出 · 共 %2$d 条</string>
+    <string name="backup_preview_add">将新增 %1$d 条</string>
+    <string name="backup_preview_same">%1$d 条手机上已有，跳过</string>
+    <string name="backup_preview_conflicts">%1$d 条与手机上的不同，保留手机上的版本</string>
+    <string name="backup_preview_nothing">没有需要导入的新记录。</string>
+    <string name="backup_confirm_import">确认导入</string>
+    <string name="backup_imported">已导入 %1$d 条记录。</string>
+    <string name="backup_import_failed">导入没有完成，手机上的记录一条也没有改动。</string>
+    <string name="backup_undo_import">撤销这次导入</string>
+    <string name="backup_undone">已撤销，刚才导入的 %1$d 条已移除。</string>
+    <string name="backup_undo_failed">没能撤销，请再试一次。</string>
+    <string name="backup_problem_not_backup">这不是拾光的备份文件。</string>
+    <string name="backup_problem_too_new">这份备份来自更新版本的拾光，请先更新应用。</string>
+    <string name="backup_problem_corrupted">备份文件已损坏或被改动过，无法使用。</string>
+    <string name="backup_problem_bad_record">备份里有无法识别的记录，为安全起见没有导入任何内容。</string>
+    <string name="backup_problem_unsafe">备份里有不该出现的文件，为安全起见没有导入。</string>
+    <string name="backup_problem_too_large">备份文件过大，无法读取。</string>
+    <string name="backup_problem_unreadable">读不到这个文件，请换一个位置再试。</string>
+    <string name="about_title">关于拾光</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_local">没登录云同步时只在本机保存；不登录也能完全离线使用。</string>
+    <!-- 搜索 -->
+    <string name="search_placeholder">搜索你的记录、金句和想法…</string>
+    <string name="search_clear">清空</string>
+    <string name="search_hint">输入关键字，在全部记录里查找；多个关键字用空格隔开。</string>
+    <string name="search_no_result">没有找到相关的记录。</string>
+    <string name="search_count">找到 %1$d 条</string>
+    <!-- 记录页 -->
+    <string name="records_tab_plan">计划</string>
+    <string name="records_tab_spark">灵光</string>
+    <string name="records_tab_quote">金句</string>
+    <string name="records_tab_mood">心情</string>
+    <string name="records_tab_essay">随笔</string>
+    <string name="records_today">今天</string>
+    <string name="records_yesterday">昨天</string>
+    <string name="records_plan_day">计划</string>
+    <string name="records_plan_more">，等 %1$d 件</string>
+    <string name="records_plan_progress">完成 %1$d/%2$d</string>
+    <string name="records_kind_empty">这一类还没有记录。</string>
+    <string name="records_empty_title">这里还没有记录</string>
+    <string name="records_empty_body">试着写下今天的第一件小事吧。</string>
+    <!-- 探索：灵感卡片（拾光自己写的；「标题|一句话」，与 ExplorePrompts 里的去处一一对应） -->
+    <string name="explore_tab_recommend">推荐</string>
+    <string name="explore_tab_life">生活记录</string>
+    <string name="explore_tab_growth">自我成长</string>
+    <string name="explore_tab_nature">自然生活</string>
+    <string name="explore_banner_title">从一件小事开始，\n重新看待生活的温度</string>
+    <string name="explore_banner_action">开始探索</string>
+    <string name="explore_cards">灵感卡片</string>
+    <string name="explore_shuffle">换一换</string>
+    <!-- 账户与云同步：登录、同步状态、冲突结果。文案只说这件事，不做社交账号页 -->
+    <string name="sync_section">账户与云同步</string>
+    <string name="sync_intro">登录以保护并同步你的拾光记录</string>
+    <string name="sync_intro_hint">同一个邮箱登录，卸载重装后也能把全部记录取回来。不登录时应用照常可用，记录只存在这台手机上。</string>
+    <string name="sync_not_configured">云同步未启用，记录仅保存在本机。</string>
+    <string name="sync_login_open">邮箱登录</string>
+    <string name="sync_login_title">登录或创建账号</string>
+    <string name="sync_login_hint">同一个邮箱登录，卸载重装后也能把全部记录取回来。密码只交给 Supabase 校验，拾光不保存它。</string>
+    <string name="sync_email_placeholder">邮箱地址</string>
+    <string name="sync_password_placeholder">密码</string>
+    <string name="sync_password_hint">密码至少 8 位，注册后请查收确认邮件。</string>
+    <string name="sync_login_submit">登录</string>
+    <string name="sync_signup_submit">注册</string>
+    <string name="sync_signup_switch">第一次用？创建账号</string>
+    <string name="sync_login_switch">已有账号？返回登录</string>
+    <string name="sync_forgot">忘记密码</string>
+    <string name="sync_forgot_sent">重置密码的邮件已发到 %1$s，点开里面的链接设置新密码。</string>
+    <string name="sync_confirm_sent">确认邮件已发到 %1$s。点开邮件里的链接完成确认，再回来登录。</string>
+    <string name="sync_login_cancel">取消</string>
+    <string name="sync_signed_in">已登录</string>
+    <string name="sync_account_email">邮箱 %1$s</string>
+    <string name="sync_last_sync">最近同步：%1$s</string>
+    <string name="sync_never_synced">尚未同步</string>
+    <string name="sync_running">正在同步…</string>
+    <string name="sync_result_changed">上次同步：上传 %1$d 条，取回 %2$d 条</string>
+    <string name="sync_result_none">已是最新</string>
+    <string name="sync_now">立即同步</string>
+    <string name="sync_sign_out">退出登录</string>
+    <string name="sync_sign_out_title">退出登录？</string>
+    <string name="sync_sign_out_body">退出后，本机和云端记录都会保留。</string>
+    <string name="sync_sign_out_confirm">退出</string>
+    <string name="sync_conflicts_title">上次同步有 %1$d 条记录两边都改过，已按时间较晚的一边处理：</string>
+    <string name="sync_conflict_kept_local">保留本机 %1$d 条</string>
+    <string name="sync_conflict_took_cloud">采用云端 %1$d 条</string>
+    <string name="sync_conflict_deleted">云端已删除，本机移入最近删除 %1$d 条</string>
+    <string name="sync_conflict_kept_over_deletion">本机改动更晚，保留 %1$d 条</string>
+    <string name="sync_confirm_title">这台手机上有别的账号留下的记录</string>
+    <string name="sync_confirm_body">将本机记录上传并合并到当前账号？</string>
+    <string name="sync_confirm_ok">上传并同步</string>
+    <string name="sync_confirm_cancel">先不上传</string>
+    <string name="sync_failure_offline">没有网络。记录都已存在本机，联网后会自动同步。</string>
+    <string name="sync_failure_unauthorized">登录已失效，请重新登录。</string>
+    <string name="sync_failure_invalid_email">邮箱看起来不对，请检查拼写。</string>
+    <string name="sync_failure_invalid_credentials">邮箱或密码不对，请再试一次。</string>
+    <string name="sync_failure_email_not_confirmed">这个邮箱还没确认，先点开注册时收到的确认邮件。</string>
+    <string name="sync_failure_email_taken">这个邮箱已经注册过了，直接用密码登录。</string>
+    <string name="sync_failure_weak_password">密码至少 8 位。</string>
+    <string name="sync_failure_rate_limited">试得太频繁了，过一会儿再试。</string>
+    <string name="sync_failure_unavailable">云服务暂时不可用，稍后会自动重试。</string>
+    <string name="sync_failure_quota">云端空间不够，这次没有全部同步。</string>
+    <string name="sync_failure_not_configured">云同步还没有接入（缺少 Supabase 配置）。</string>
+    <string name="sync_failure_needs_confirmation">需要先确认：要不要把这台手机上的记录上传到当前账号。</string>
+    <string name="sync_failure_unknown">这次同步没有完成，稍后会自动重试。</string>
+    <string-array name="explore_prompts_life">
+        <item>试着记录|今天让你开心的一件小事</item>
+        <item>留意一下|今天吃到的最好吃的东西</item>
+        <item>写一写|窗外今天是什么样子</item>
+        <item>记下来|今天和谁说了话，聊了些什么</item>
+        <item>排一排|明天想完成的三件小事</item>
+        <item>收一句|今天听到或读到的一句话</item>
+    </string-array>
+    <string-array name="explore_prompts_growth">
+        <item>给未来的自己|写一封信给一年后的自己</item>
+        <item>回头看看|最近一次觉得自己进步了的时刻</item>
+        <item>问问自己|最近在为什么事烦心，写下来就好</item>
+        <item>小目标|这周想养成的一个小习惯</item>
+        <item>想一想|如果明天可以重新开始，你想先做什么</item>
+        <item>收下|一句最近给你力量的话</item>
+    </string-array>
+    <string-array name="explore_prompts_nature">
+        <item>抬头看看|今天的天空是什么颜色</item>
+        <item>走一走|散步时注意到的一样东西</item>
+        <item>身边的植物|身边那盆植物最近长得怎么样</item>
+        <item>这个季节|这个季节让你想起了什么</item>
+        <item>听一听|闭上眼睛一分钟，听到了什么</item>
+        <item>今天的天气|和你的心情像吗</item>
+    </string-array>
+    <string name="language_title">语言</string>
+    <string name="plan_alert_title">拾光 · 计划提醒</string>
+    <string name="plan_add_type">＋ 添加%1$s</string>
+</resources>

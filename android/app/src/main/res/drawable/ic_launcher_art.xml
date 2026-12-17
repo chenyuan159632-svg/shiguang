@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动图标前景：小狗插画四周留出边距，圆形、圆角方形等各种遮罩都不会裁到画面主体 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/app_icon_art"
+    android:inset="14%" />

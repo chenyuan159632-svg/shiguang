@@ -1,0 +1,63 @@
+/*
+ * 拾光设计令牌（Design Tokens）
+ * 所有颜色、字体、间距、动效只在这里定义；组件中只引用变量，不写裸值。
+ */
+:root {
+  /* —— 色彩：暖米白 / 浅砂 / 深棕 / 少量炭黑 —— */
+  --color-paper: #f4efe6;        /* 主背景：暖米白 */
+  --color-paper-raised: #f9f6f0; /* 略亮的纸面，用于浮层 */
+  --color-sand: #e6dccb;         /* 浅砂：分隔区域、悬停底色 */
+  --color-sand-deep: #cfc1aa;    /* 深一级砂色：边线、刻度 */
+  --color-walnut: #5a4232;       /* 胡桃木：次要强调 */
+  --color-umber: #3b2c22;        /* 深棕：正文、指针 */
+  --color-charcoal: #1f1b18;     /* 炭黑：标题、极少量重点 */
+
+  --color-text: var(--color-umber);
+  --color-text-strong: var(--color-charcoal);
+  --color-text-muted: #8a7a69;
+  --color-line: rgb(59 44 34 / 0.14);
+  --color-line-strong: rgb(59 44 34 / 0.32);
+  --color-focus: var(--color-walnut);
+
+  /* —— 字体 —— 不依赖网络字体，保证本地优先、离线可用 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.7;
+  --tracking-wide: 0.12em;
+
+  /* —— 间距：4px 基准 —— */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* —— 形状：克制的圆角，细线优先于阴影 —— */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --border-hairline: 1px solid var(--color-line);
+  --shadow-soft: 0 1px 2px rgb(59 44 34 / 0.06), 0 8px 24px rgb(59 44 34 / 0.05);
+
+  /* —— 布局 —— */
+  --content-width: 42rem;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+
+  /* —— 动效 —— */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+}

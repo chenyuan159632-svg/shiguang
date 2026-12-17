@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Private signing material, local settings and device data
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+*.password
+key.properties
+keystore.properties
+signing.properties
+local.properties
+.env
+.env.*
+*.db
+*.db-*
+*.tar
+*.apk
+*.aab
+.claude/

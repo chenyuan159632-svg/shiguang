@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 支持的界面语言：Android 13 起可在「系统设置 → 应用 → 拾光 → 语言」里单独选择 -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh-CN" />
+    <locale android:name="zh-Hant-TW" />
+    <locale android:name="en" />
+</locale-config>

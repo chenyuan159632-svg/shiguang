@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 仅用于系统窗口与启动图标；界面颜色以 ui/theme/Color.kt 为准 -->
+    <color name="paper">#FFF4EFE6</color>
+    <color name="umber">#FF3B2C22</color>
+    <!-- 启动图标底色，与图标画面的米白边框一致 -->
+    <color name="icon_background">#FFF7E9D7</color>
+</resources>

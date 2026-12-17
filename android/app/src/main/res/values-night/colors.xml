@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 系统为深色时的窗口底色，启动时不闪白；与 ui/theme/Color.kt 的深色纸面一致 -->
+    <color name="paper">#FF1B1713</color>
+</resources>

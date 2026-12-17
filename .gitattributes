@@ -1,0 +1,5 @@
+# 统一 LF；仅 Windows 批处理用 CRLF，避免 gradlew 等脚本被转换后无法执行
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

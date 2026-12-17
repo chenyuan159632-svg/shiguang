@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 极简表盘：细圆 + 时针分针，与首页时钟同一语言 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,32a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z"
+        android:strokeWidth="1.6"
+        android:strokeColor="@color/umber" />
+    <path
+        android:pathData="M54,54L54,40M54,54L62.5,59"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeColor="@color/umber" />
+    <path
+        android:fillColor="@color/umber"
+        android:pathData="M54,51.8a2.2,2.2 0,1 1,0 4.4a2.2,2.2 0,1 1,0 -4.4z" />
+</vector>
