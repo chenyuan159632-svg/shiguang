@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
  * 账户与云同步：没登录时邀请登录，登录后显示邮箱（脱敏）、最近同步时间、同步状态，
  * 以及「立即同步」「退出登录」。整个卡片只有一个目的——让用户知道记录有没有在云端留一份。
  *
- * 登录只有邮箱 + 密码（一次注册，之后登录；忘了密码用邮件重置），不做第三方登录，也不做成社交账号页。
+ * 默认使用邮箱验证码，密码登录保留为备用方式。
  * 密码只交给 Supabase 校验，界面不显示、不保存；失败原因按 [CloudFailure] 分别解释。
  */
 @Composable
@@ -103,6 +103,16 @@ private fun SignedOutBlock(sync: SyncController, standalone: Boolean, onClose: (
     var open by remember { mutableStateOf(standalone) }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var useCode by remember { mutableStateOf(true) }
+    var code by remember { mutableStateOf("") }
+    var sentTo by remember { mutableStateOf<String?>(null) }
+    var remaining by remember { mutableStateOf(0) }
+    LaunchedEffect(remaining) {
+        if (remaining > 0) {
+            kotlinx.coroutines.delay(1000)
+            remaining--
+        }
+    }
     var creating by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var failure by remember { mutableStateOf<CloudFailure?>(null) }
@@ -113,6 +123,9 @@ private fun SignedOutBlock(sync: SyncController, standalone: Boolean, onClose: (
     fun close() {
         if (standalone) onClose()
         open = false
+        useCode = true
+        sentTo = null
+        code = ""
         email = ""
         password = ""
         creating = false
@@ -149,10 +162,77 @@ private fun SignedOutBlock(sync: SyncController, standalone: Boolean, onClose: (
         Text(stringResource(R.string.sync_login_title), style = MaterialTheme.typography.titleSmall, color = ShiguangColors.Charcoal)
         SoftTextField(
             value = email,
-            onValueChange = { text -> email = text.trim().take(254) },
+            onValueChange = { text ->
+                if (!working) {
+                    email = text.trim().take(254)
+                    code = ""
+                    failure = null
+                    noticeText = null
+                }
+            },
             placeholder = stringResource(R.string.sync_email_placeholder),
             keyboardType = KeyboardType.Email,
         )
+        QuietButton(
+            text = stringResource(if (useCode) R.string.sync_use_password else R.string.sync_use_code),
+            enabled = !working,
+            onClick = {
+                useCode = !useCode
+                creating = false
+                code = ""
+                password = ""
+                failure = null
+                noticeText = null
+            },
+        )
+        if (useCode) {
+            val address = EmailAddress.normalize(email)
+            val sent = address != null && sentTo == address
+            if (sent) {
+                Text(stringResource(R.string.sync_code_hint), style = MaterialTheme.typography.bodyMedium, color = ShiguangColors.Walnut)
+                SoftTextField(
+                    value = code,
+                    onValueChange = { text ->
+                        if (!working) {
+                            code = text.filter { it in '0'..'9' }.take(10)
+                            failure = null
+                        }
+                    },
+                    placeholder = stringResource(R.string.sync_code),
+                    keyboardType = KeyboardType.NumberPassword,
+                )
+            }
+            failure?.let {
+                Text(stringResource(if (it == CloudFailure.InvalidCredentials) R.string.sync_code_invalid else it.message()),
+                    color = ShiguangColors.Rust, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
+            val send = {
+                run {
+                    if (address != null) {
+                        sync.requestCode(address)
+                        sentTo = address
+                        code = ""
+                        remaining = 60
+                    }
+                }
+            }
+            val label = if (remaining > 0) stringResource(R.string.sync_code_wait, remaining)
+                else stringResource(if (sent) R.string.sync_resend else R.string.sync_send)
+            if (sent) {
+                AccentButton(
+                    text = stringResource(R.string.sync_login_submit),
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !working && code.length in 6..10,
+                    onClick = { run { sync.verifyCode(email, code); close() } },
+                )
+                QuietButton(label, enabled = !working && remaining == 0, onClick = send)
+            } else {
+                AccentButton(label, modifier = Modifier.fillMaxWidth(),
+                    enabled = !working && address != null && remaining == 0, onClick = send)
+            }
+            QuietButton(stringResource(R.string.sync_login_cancel), onClick = ::close, enabled = !working)
+            return
+        }
         SoftTextField(
             value = password,
             onValueChange = { text -> password = text.take(Credentials.MAX_PASSWORD) },
@@ -405,5 +485,6 @@ private fun CloudFailure.message(): Int = when (this) {
     CloudFailure.Unavailable -> R.string.sync_failure_unavailable
     CloudFailure.QuotaExceeded -> R.string.sync_failure_quota
     CloudFailure.NeedsConfirmation -> R.string.sync_failure_needs_confirmation
+    CloudFailure.MissingSchema -> R.string.sync_missing_schema
     CloudFailure.Unknown -> R.string.sync_failure_unknown
 }

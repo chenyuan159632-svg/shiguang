@@ -8,7 +8,7 @@
 - 云端只有 Supabase：Auth（邮箱 + 密码）+ Postgres（记录与设置）+ Storage（附件）。
 - 不自建服务器、不写独立后端、没有微信／QQ／手机号登录、没有应用锁。
 - 客户端只保存 **Project URL** 与 **anon key**。`service_role` key 永远不进客户端。
-- 不用短信、不发一次性验证码：注册一次密码，之后邮箱 + 密码登录；忘了密码靠邮件重置。
+- 默认用邮箱验证码登录，首次验证后创建账号。已有账号仍可选择密码登录。
 
 ---
 
@@ -25,8 +25,8 @@
 1. **Authentication → Providers → Email**：确认 Email 已启用。
 2. **Authentication → Providers → Email → Confirm email**：**保持开启**。这是「邮箱是不是本人的」
    唯一的验证；关掉就等于谁都能用别人的邮箱注册。
-3. **Authentication → Emails → Confirm signup / Recovery** 两个模板保留默认的
-   `{{ .ConfirmationURL }}` 就行——邮件里点一下会回到 Supabase 的确认页，不需要跳回 App。
+3. **Authentication → Emails** 的 Confirm signup 和 Magic link or OTP 都需要 `{{ .Token }}`。
+   注册使用 [email-code.html](supabase/email-code.html)，保留确认链接兼容旧版本。登录使用 [login-code.html](supabase/login-code.html)，仅显示验证码。Recovery 单独配置。
 4. **Authentication → URL Configuration**：把 **Site URL** 设成 `https://你的项目.supabase.co`
    （默认值即可），客户端不做深链接，所以不需要自定义 scheme。
 5. （可选）**Authentication → Providers → Email → Minimum password length**：客户端按 8 位检查，
@@ -118,7 +118,10 @@ data/sync/supabase/               ← 唯一知道 Supabase 的一层
 
 换后端时只改 `AppContainer` 里的组装，界面与引擎一行不动。
 
-### 登录（邮箱 + 密码）
+### 邮箱验证码
+向 `POST /auth/v1/otp` 提交 email、create_user=true，收到验证码后向 `POST /auth/v1/verify` 提交 email、token 和 type=email。登录验证码按字符串处理，不写入备份或日志。
+
+### 备用登录（邮箱 + 密码）
 
 1. 注册：`POST /auth/v1/signup`（`email` / `password`）。项目开了「Confirm email」时这次不返回令牌，
    客户端会提示「注册成功，去邮箱点一下确认链接」。

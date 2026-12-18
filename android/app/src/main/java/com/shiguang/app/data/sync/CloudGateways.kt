@@ -16,20 +16,18 @@ enum class CloudAvailability {
     NotConfigured,
 }
 
-/**
- * 登录：邮箱 + 密码，不做第三方登录，也不发一次性验证码。
- *
- * 选密码而不是验证码，是因为验证码每次都依赖一封邮件：QQ、163 容易把它丢进垃圾箱，
- * 共享发信额度又很小。密码登录不发信，只在注册确认与找回密码时用一次邮件。
- *
- * 密码本身从不离开这台手机去往界面以外的地方——它只作为一次请求体传给 Supabase，
- * 由它存成哈希；本接口不返回、不保存它，更不能写进数据库、偏好设置、日志或备份。
- */
+/** 邮箱验证码与密码共用账号和会话，验证码及密码均不落盘。 */
 interface CloudAuth {
     val availability: CloudAvailability
 
     /** 当前登录的账号；没有登录时为 null。 */
     val account: StateFlow<Account?>
+
+    /** 发送邮件和验证分开，验证通过才建立会话。 */
+    suspend fun requestCode(email: String): Unit =
+        throw com.shiguang.app.domain.sync.CloudException(com.shiguang.app.domain.sync.CloudFailure.NotConfigured, "OTP unavailable")
+    suspend fun verifyCode(email: String, code: String): Unit =
+        throw com.shiguang.app.domain.sync.CloudException(com.shiguang.app.domain.sync.CloudFailure.NotConfigured, "OTP unavailable")
 
     /** 登录；成功后 [account] 变为登录态。失败抛 [com.shiguang.app.domain.sync.CloudException]。 */
     suspend fun signIn(email: String, password: String): Account

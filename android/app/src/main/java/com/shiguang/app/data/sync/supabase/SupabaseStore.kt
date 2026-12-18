@@ -33,6 +33,9 @@ class SupabaseStore(
         val response = transport.execute(
             HttpRequest(method = "GET", url = url, headers = headers(access = auth.accessToken())),
         )
+        if (response.code == 404) throw com.shiguang.app.domain.sync.CloudException(
+            com.shiguang.app.domain.sync.CloudFailure.MissingSchema, "Sync endpoint missing",
+        )
         if (!response.ok) throw httpFailure(response)
 
         val rows = JSONArray(response.text)
@@ -66,6 +69,9 @@ class SupabaseStore(
                 headers = headers(access = auth.accessToken()) + ("Content-Type" to "application/json"),
                 body = payload.toString().toByteArray(Charsets.UTF_8),
             ),
+        )
+        if (response.code == 404) throw com.shiguang.app.domain.sync.CloudException(
+            com.shiguang.app.domain.sync.CloudFailure.MissingSchema, "Sync endpoint missing",
         )
         if (!response.ok) throw httpFailure(response)
 

@@ -63,6 +63,30 @@ class SupabaseAuthTest {
         JSONObject(String(request.body ?: ByteArray(0), Charsets.UTF_8))
 
     @Test
+    fun otpUsesSameAccountAndRetainsLeadingZeroes() = runBlocking {
+        val fake = FakeTransport { HttpResponse(200, sessionJson.toString().toByteArray()) }
+        val auth = SupabaseAuth(config, fake, TokenVault(MemorySecrets()), clock)
+        auth.requestCode("writer@qq.com")
+        assertNull(auth.account.value)
+        assertTrue(fake.requests.first().url.endsWith("/auth/v1/otp"))
+        assertTrue(body(fake.requests.first()).getBoolean("create_user"))
+        auth.verifyCode("writer@qq.com", "01234567")
+        assertTrue(fake.requests.last().url.endsWith("/auth/v1/verify"))
+        assertEquals("01234567", body(fake.requests.last()).getString("token"))
+        assertEquals("email", body(fake.requests.last()).getString("type"))
+        assertEquals("uid-1", auth.account.value?.uid)
+    }
+
+    @Test
+    fun otpRejectsExpiredCodesAndBacksOff() = runBlocking {
+        val fake = FakeTransport { HttpResponse(if (it.url.endsWith("otp")) 429 else 403, byteArrayOf()) }
+        val auth = SupabaseAuth(config, fake, TokenVault(MemorySecrets()), clock)
+        assertEquals(CloudFailure.RateLimited, (runCatching { auth.requestCode("a@qq.com") }.exceptionOrNull() as CloudException).failure)
+        assertEquals(CloudFailure.InvalidCredentials, (runCatching { auth.verifyCode("a@qq.com", "123456") }.exceptionOrNull() as CloudException).failure)
+        assertNull(auth.account.value)
+    }
+
+    @Test
     fun signingInPostsThePasswordAndKeepsOnlyTheSession() = runBlocking {
         val secrets = MemorySecrets()
         val transport = FakeTransport { HttpResponse(200, sessionJson.toString().toByteArray()) }

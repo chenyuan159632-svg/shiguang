@@ -51,6 +51,12 @@ interface SyncController {
     /** 重新读一遍账号与上次同步结果（打开应用、回到设置页时调用）。 */
     fun refresh()
 
+    /** 发送邮件和验证分开，验证通过才建立会话。 */
+    suspend fun requestCode(email: String): Unit =
+        throw com.shiguang.app.domain.sync.CloudException(com.shiguang.app.domain.sync.CloudFailure.NotConfigured, "OTP unavailable")
+    suspend fun verifyCode(email: String, code: String): Unit =
+        throw com.shiguang.app.domain.sync.CloudException(com.shiguang.app.domain.sync.CloudFailure.NotConfigured, "OTP unavailable")
+
     /** 登录；邮箱不像样抛 [CloudFailure.InvalidEmail]，密码为空抛 [CloudFailure.WeakPassword]。 */
     suspend fun signIn(email: String, password: String)
 
@@ -87,6 +93,20 @@ class CloudSyncCenter(
 
     override fun refresh() {
         _state.value = read()
+    }
+
+    override suspend fun requestCode(email: String) {
+        auth.requestCode(checked(email, null))
+    }
+
+    override suspend fun verifyCode(email: String, code: String) {
+        auth.verifyCode(checked(email, null), code)
+        _state.value = read()
+        try {
+            syncNow()
+        } catch (_: CloudException) {
+            // 登录已成功，syncNow 已在账号卡片记录同步失败。
+        }
     }
 
     override suspend fun signIn(email: String, password: String) {

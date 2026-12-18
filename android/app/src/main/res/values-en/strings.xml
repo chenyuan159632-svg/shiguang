@@ -428,7 +428,7 @@
     <string name="sync_signup_switch">New here? Sign up</string>
     <string name="sync_login_switch">Have an account? Sign in</string>
     <string name="sync_forgot">Forgot password</string>
-    <string name="sync_forgot_sent">A reset email is on its way to %1$s. Open the link inside to set a new password.</string>
+    <string name="sync_forgot_sent">If %1$s is registered, check your inbox for a password reset email.</string>
     <string name="sync_confirm_sent">A confirmation email is on its way to %1$s. Open the link inside, then come back and sign in.</string>
     <string name="sync_login_cancel">Cancel</string>
     <string name="sync_signed_in">Signed in</string>
@@ -492,4 +492,13 @@
     <string name="language_title">Language</string>
     <string name="plan_alert_title">Plan reminder</string>
     <string name="plan_add_type">＋ Add %1$s plan</string>
+    <string name="sync_use_password">Use a password</string>
+    <string name="sync_use_code">Use an email code</string>
+    <string name="sync_code_hint">Check your inbox. Entering the code creates an account on your first sign-in.</string>
+    <string name="sync_code">Email code</string>
+    <string name="sync_code_invalid">Invalid or expired code. Request a new one.</string>
+    <string name="sync_code_wait">Resend in %1$d s</string>
+    <string name="sync_resend">Resend code</string>
+    <string name="sync_send">Send code</string>
+    <string name="sync_missing_schema">Cloud sync is not set up yet. Your records are still on this device.</string>
 </resources>

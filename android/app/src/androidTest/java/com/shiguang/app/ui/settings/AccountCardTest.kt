@@ -57,6 +57,20 @@ class AccountCardTest {
     }
 
     @Test
+    fun codeLoginIsDefaultAndPreservesLeadingZero() {
+        val sync = FakeSyncController(SyncUiState(availability = CloudAvailability.Ready))
+        show(sync)
+        compose.onNodeWithText(text(R.string.sync_login_open)).performClick()
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("writer@qq.com")
+        compose.onNodeWithText(text(R.string.sync_send)).performClick()
+        compose.waitForIdle()
+        compose.onAllNodes(hasSetTextAction())[1].performTextInput("012345")
+        compose.onNodeWithText(text(R.string.sync_login_submit)).performClick()
+        compose.waitForIdle()
+        assertEquals("012345", sync.verifiedCode)
+    }
+
+    @Test
     fun withoutBackend_itSaysSo_andOffersNoLoginButton() {
         val sync = FakeSyncController(SyncUiState(availability = CloudAvailability.NotConfigured))
         show(sync)
@@ -73,6 +87,7 @@ class AccountCardTest {
         show(sync)
 
         compose.onNodeWithText(text(R.string.sync_login_open)).assertIsDisplayed().performClick()
+        compose.onNodeWithText(text(R.string.sync_use_password)).performClick()
 
         // 只有一个邮箱时登录按钮还是灰的：密码不能为空。
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("writer@qq.com")
@@ -96,6 +111,7 @@ class AccountCardTest {
         show(sync)
 
         compose.onNodeWithText(text(R.string.sync_login_open)).performClick()
+        compose.onNodeWithText(text(R.string.sync_use_password)).performClick()
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("correct horse")
 
         // 密码框是圆点：语义里也拿不到明文，截屏与无障碍朗读都不会漏。
@@ -108,6 +124,7 @@ class AccountCardTest {
         show(sync)
 
         compose.onNodeWithText(text(R.string.sync_login_open)).performClick()
+        compose.onNodeWithText(text(R.string.sync_use_password)).performClick()
         compose.onNodeWithText(text(R.string.sync_signup_switch)).performClick()
 
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("writer@qq.com")
@@ -182,6 +199,10 @@ class AccountCardTest {
 private class FakeSyncController(initial: SyncUiState) : SyncController {
     private val _state = MutableStateFlow(initial)
     override val state: StateFlow<SyncUiState> = _state.asStateFlow()
+
+    var verifiedCode = ""
+    override suspend fun requestCode(email: String) = Unit
+    override suspend fun verifyCode(email: String, code: String) { verifiedCode = code }
 
     val signIns = mutableListOf<Pair<String, String>>()
     val signUps = mutableListOf<Pair<String, String>>()

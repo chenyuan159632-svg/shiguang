@@ -411,7 +411,7 @@
     <string name="sync_signup_switch">第一次用？建立帳號</string>
     <string name="sync_login_switch">已有帳號？返回登入</string>
     <string name="sync_forgot">忘記密碼</string>
-    <string name="sync_forgot_sent">重設密碼的郵件已發到 %1$s，點開裡面的連結設定新密碼。</string>
+    <string name="sync_forgot_sent">若 %1$s 已註冊，請查看信箱中的密碼重設郵件。</string>
     <string name="sync_confirm_sent">確認郵件已發到 %1$s。點開郵件裡的連結完成確認，再回來登入。</string>
     <string name="sync_login_cancel">取消</string>
     <string name="sync_signed_in">已登入</string>
@@ -475,4 +475,13 @@
     <string name="language_title">語言</string>
     <string name="plan_alert_title">拾光 · 計畫提醒</string>
     <string name="plan_add_type">＋ 新增%1$s</string>
+    <string name="sync_use_password">使用密碼登入</string>
+    <string name="sync_use_code">使用信箱驗證碼</string>
+    <string name="sync_code_hint">請查看信箱並輸入驗證碼，首次驗證後自動建立帳號。</string>
+    <string name="sync_code">信箱驗證碼</string>
+    <string name="sync_code_invalid">驗證碼有誤或已過期，請重新取得。</string>
+    <string name="sync_code_wait">%1$d 秒後可重寄</string>
+    <string name="sync_resend">重新寄送</string>
+    <string name="sync_send">取得驗證碼</string>
+    <string name="sync_missing_schema">雲端同步服務尚未設定完成，紀錄仍保存在本機。</string>
 </resources>

@@ -83,6 +83,9 @@ enum class CloudFailure {
     /** 本机已有别的账号同步过，需要用户确认是否上传到新账号。 */
     NeedsConfirmation,
 
+    /** 云端缺少同步表或接口。 */
+    MissingSchema,
+
     /** 其它没有分类的错误。 */
     Unknown,
 }

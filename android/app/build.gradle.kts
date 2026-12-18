@@ -31,8 +31,8 @@ android {
         // 26 起 java.time 原生可用，时钟与「本地日期」都依赖它
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.2.0"
 
         // 自定义运行器：测试期间禁止打开正式数据库，并核对正式数据库文件前后未变
         testInstrumentationRunner = "com.shiguang.app.ShiguangTestRunner"

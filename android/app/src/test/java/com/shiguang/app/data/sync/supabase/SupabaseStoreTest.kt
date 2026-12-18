@@ -79,6 +79,16 @@ class SupabaseStoreTest {
     )
 
     @Test
+    fun missingRecordsTableIsNotANetworkError() = runBlocking {
+        val transport = FakeTransport()
+        val store = signedIn(transport)
+        transport.reply = { HttpResponse(404, byteArrayOf()) }
+        val failure = runCatching { store.pull("uid-1", null) }.exceptionOrNull()
+        assertEquals(com.shiguang.app.domain.sync.CloudFailure.MissingSchema,
+            (failure as com.shiguang.app.domain.sync.CloudException).failure)
+    }
+
+    @Test
     fun pullAsksForChangesAfterTheCursorAndDecodesThem() = runBlocking {
         val transport = FakeTransport()
         val store = signedIn(transport)

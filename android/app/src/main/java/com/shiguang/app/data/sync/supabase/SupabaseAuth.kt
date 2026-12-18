@@ -17,9 +17,9 @@ import java.time.Duration
 import java.time.Instant
 
 /**
- * Supabase Auth 的邮箱 + 密码登录。
+ * Supabase Auth 的邮箱验证码及密码登录。
  *
- * 三个端点：
+ * 验证码走 otp 和 verify，密码相关端点如下：
  * - [signIn]：`POST /auth/v1/token?grant_type=password`
  * - [signUp]：`POST /auth/v1/signup`（云端开了邮箱确认时，这里只发出一封确认邮件）
  * - [sendResetEmail]：`POST /auth/v1/recover`
@@ -40,6 +40,38 @@ class SupabaseAuth(
     private val _account = MutableStateFlow(session?.account)
     override val account: StateFlow<Account?> = _account.asStateFlow()
     private val refreshLock = Mutex()
+
+    override suspend fun requestCode(email: String) {
+        requireConfigured()
+        val body = JSONObject().put("email", email).put("create_user", true)
+        val response = transport.execute(post("/auth/v1/otp", body))
+        if (!response.ok) {
+            val failure = when (response.code) {
+                429 -> CloudFailure.RateLimited
+                400, 422 -> CloudFailure.InvalidEmail
+                else -> CloudFailure.Unavailable
+            }
+            throw CloudException(failure, "OTP request HTTP ${response.code}")
+        }
+    }
+
+    override suspend fun verifyCode(email: String, code: String) {
+        requireConfigured()
+        if (code.length !in 6..10 || code.any { it !in '0'..'9' }) {
+            throw CloudException(CloudFailure.InvalidCredentials, "Invalid OTP format")
+        }
+        val body = JSONObject().put("email", email).put("token", code).put("type", "email")
+        val response = transport.execute(post("/auth/v1/verify", body))
+        if (!response.ok) {
+            val failure = when (response.code) {
+                429 -> CloudFailure.RateLimited
+                400, 401, 403, 422 -> CloudFailure.InvalidCredentials
+                else -> CloudFailure.Unavailable
+            }
+            throw CloudException(failure, "OTP verification HTTP ${response.code}")
+        }
+        store(parseSession(JSONObject(response.text), fallbackEmail = email))
+    }
 
     override suspend fun signIn(email: String, password: String): Account {
         requireConfigured()

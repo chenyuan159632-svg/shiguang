@@ -47,7 +47,7 @@ create trigger records_touch_rev
 
 -- 一次推送一批，逐条判定，返回 { accepted: [id], rejected: [{ id, doc }] }。
 -- 云端更新时把云端那一份放进 rejected：客户端据此采用云端版本，不会覆盖掉别人更晚的修改。
-create or replace function public.sync_push(p_items jsonb) returns jsonb
+create or replace function public.sync_push(items jsonb) returns jsonb
 language plpgsql security invoker set search_path = public as $$
 declare
     me              uuid := auth.uid();
@@ -63,7 +63,7 @@ begin
         raise exception 'not signed in' using errcode = '28000';
     end if;
 
-    for item in select * from jsonb_array_elements(p_items) loop
+    for item in select * from jsonb_array_elements(items) loop
         incoming_doc     := item -> 'doc';
         incoming_updated := coalesce((incoming_doc ->> 'updatedAt')::bigint, 0);
         incoming_deleted := (incoming_doc ->> 'deletedAt')::bigint;
@@ -154,6 +154,8 @@ create policy settings_owner_delete on public.settings
 
 -- ---------------------------------------------------------------- 权限
 
+revoke all on public.records, public.settings from anon;
+revoke execute on function public.sync_push(jsonb) from public, anon;
 grant usage on sequence public.records_rev_seq to authenticated;
 grant select, insert, update, delete on public.records to authenticated;
 grant select, insert, update on public.settings to authenticated;
